@@ -73,7 +73,7 @@ async fn main() -> anyhow::Result<()> {
 
     let llm_config = LLMConfig {
         api_key: std::env::var("ALIYUN_API_KEY")
-            .unwrap_or_else(|_| "sk-Mg4PRXJ1P6ufbbNZU02pMyDnon2j7Mil1Zs5ZJ4bXyL1N9GX".to_string()),
+            .expect("❌ ALIYUN_API_KEY 环境变量未设置，请在 .env 文件中配置"),
         base_url: std::env::var("ALIYUN_BASE_URL")
             .unwrap_or_else(|_| "https://wellapi.ai/v1".to_string()),
         default_model: ModelType::Gpt54, 

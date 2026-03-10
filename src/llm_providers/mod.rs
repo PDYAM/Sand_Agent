@@ -32,7 +32,6 @@ pub enum ModelType {
 impl ModelType {
     pub fn as_str(&self) -> &str {
         match self {
-            // 使用 aliyun.txt 中的完整模型名称
             Self::Qwen35Plus => "qwen3.5-plus",
             Self::Qwen3Max => "qwen3-max-2026-01-23",
             Self::Qwen3CoderNext => "qwen3-coder-next",
@@ -44,7 +43,7 @@ impl ModelType {
             Self::Gemini3FlashPreview => "gemini-3-flash-preview",
             Self::DeepSeekV32 => "deepseek-v3.2",
             Self::Gpt54 => "gpt-5.4",
-            Self::DeepSeekV3Qianfan => "deepseek-v3", // 百度千帆标准名称
+            Self::DeepSeekV3Qianfan => "deepseek-v3", 
         }
     }
 

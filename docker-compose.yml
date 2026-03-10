@@ -15,15 +15,15 @@ services:
       # Rust日志
       RUST_LOG: super_agent_gateway=debug,tower_http=debug,axum=trace
 
-      # 阿里云配置
-      ALIYUN_API_KEY: ${ALIYUN_API_KEY:-sk-sp-cc44e907810e4e149455a8c3a4a58193}
+      # 阿里云配置 (必须通过环境变量设置)
+      ALIYUN_API_KEY: ${ALIYUN_API_KEY}
       ALIYUN_BASE_URL: ${ALIYUN_BASE_URL:-https://coding.dashscope.aliyuncs.com/v1}
 
       # Redis配置
       REDIS_URL: redis://redis:6379
 
       # PostgreSQL配置
-      DATABASE_URL: postgresql://postgres:postgres_password@postgres:5432/super_agent
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/super_agent
 
       # 服务配置
       GATEWAY_PORT: 3000
@@ -73,7 +73,7 @@ services:
       - "5432:5432"
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: super_agent
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
