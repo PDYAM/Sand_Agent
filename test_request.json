@@ -1,0 +1,16 @@
+{
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "data": "任务：写一个简单的 Rust 脚本 test_rule.rs 来打印 Hello World。要求通过编译并运行成功。注意检查当前项目是否有特定规则（.agent/rules 目录下）。"
+          }
+        ]
+      }
+    ],
+    "model": "deepseek-v3.2",
+    "agent_id": "researcher-001",
+    "session_id": "test-session-rules"
+}

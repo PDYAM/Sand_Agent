@@ -1,0 +1,55 @@
+[package]
+name = "sand_agent"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Web框架
+axum = { version = "0.7", features = ["multipart", "ws"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace", "fs"] }
+
+# 序列化
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+glob = "0.3"
+globwalk = "0.8"
+
+# HTTP客户端
+reqwest = { version = "0.11", features = ["json", "stream"] }
+
+# 异步与并发
+async-trait = "0.1"
+async-stream = "0.3"
+futures = "0.3"
+dashmap = "5"
+
+# 数据库
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid"] }
+redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
+
+# 环境变量与配置
+dotenv = "0.15"
+config = "0.14"
+
+# 日志
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# 工具
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1.0"
+thiserror = "1.0"
+
+# 向量数据库（可选）
+qdrant-client = "1.7"
+tokio-util = { version = "0.7.18", features = ["codec"] }
+futures-util = "0.3.32"
+regex = "1.12.3"
+lazy_static = "1.5.0"
+
+[dev-dependencies]
+tower-test = "0.4"

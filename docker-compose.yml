@@ -1,0 +1,147 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # Super Agent Gateway 主服务
+  # ============================================
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: super_agent_gateway
+    ports:
+      - "3000:3000"
+    environment:
+      # Rust日志
+      RUST_LOG: super_agent_gateway=debug,tower_http=debug,axum=trace
+
+      # 阿里云配置
+      ALIYUN_API_KEY: ${ALIYUN_API_KEY:-sk-sp-cc44e907810e4e149455a8c3a4a58193}
+      ALIYUN_BASE_URL: ${ALIYUN_BASE_URL:-https://coding.dashscope.aliyuncs.com/v1}
+
+      # Redis配置
+      REDIS_URL: redis://redis:6379
+
+      # PostgreSQL配置
+      DATABASE_URL: postgresql://postgres:postgres_password@postgres:5432/super_agent
+
+      # 服务配置
+      GATEWAY_PORT: 3000
+      GATEWAY_HOST: 0.0.0.0
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    networks:
+      - superagent_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ============================================
+  # Redis - 会话存储与缓存
+  # ============================================
+  redis:
+    image: redis:7-alpine
+    container_name: superagent_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    networks:
+      - superagent_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # PostgreSQL - 主数据库
+  # ============================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: superagent_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: super_agent
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - superagent_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # Qdrant - 向量数据库（可选）
+  # ============================================
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    container_name: superagent_qdrant
+    ports:
+      - "6333:6333"  # HTTP API
+      - "6334:6334"  # gRPC API
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - superagent_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================
+  # Nginx - 反向代理（可选）
+  # ============================================
+  nginx:
+    image: nginx:alpine
+    container_name: superagent_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - gateway
+    networks:
+      - superagent_network
+    restart: unless-stopped
+    profiles:
+      - with-nginx
+
+# ============================================
+# 数据卷
+# ============================================
+volumes:
+  redis_data:
+    driver: local
+  postgres_data:
+    driver: local
+  qdrant_data:
+    driver: local
+
+# ============================================
+# 网络
+# ============================================
+networks:
+  superagent_network:
+    driver: bridge

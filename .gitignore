@@ -1,0 +1,67 @@
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 环境
+.env
+.env.local
+
+# 日志和临时文件
+*.log
+logs/
+*_err.txt
+*_output.txt
+check_*.txt
+compile_*.txt
+server*.log
+build.log
+run_err.txt
+*.tmp
+*.temp
+*.bak
+
+# Docker
+docker-compose.override.yml
+
+# 测试覆盖率
+tarpaulin-report.html
+cobertura.xml
+
+# 会话状态和数据文件
+.agent/state/
+data/state_memory.json
+data/*.db
+data/*.sqlite
+*.db
+*.sqlite
+
+# API密钥和凭证
+*_api_key.txt
+*_secret.txt
+credentials.json
+.env.production
+.env.*.local
+
+# Test output files
+test_out.txt
+server_log.txt
+
+# OS specific
+Thumbs.db
+desktop.ini
+.AppleDouble
+.LSOverride
+
+# Backup files
+*.backup
+*~.nib

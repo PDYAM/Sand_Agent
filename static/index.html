@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sand Agent - 神经总线控制台</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <!-- Intro Overlay -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-content">
+            <img src="sand_agent_logo.png" alt="Sand Agent Logo" class="intro-logo">
+            <h1 class="intro-text">欢迎使用Super Agent！</h1>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar: Sessions & Navigation -->
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💠</span>
+                    <h1>SUPER<span>AGENT</span></h1>
+                </div>
+                <button id="new-chat-btn" class="btn-primary"><span>+</span> 新对话</button>
+            </div>
+            <nav class="session-nav">
+                <div class="nav-label">最近会话</div>
+                <ul id="session-list">
+                    <!-- Sessions will be injected here -->
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    系统就绪
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content: Chat & Workspace -->
+        <main class="main-content">
+            <header class="top-bar glass">
+                <div class="agent-selector">
+                    <label>当前专家:</label>
+                    <select id="agent-type">
+                        <option value="research">🔍 研究专家</option>
+                        <option value="coder">💻 编程专家</option>
+                        <option value="analyst">📊 分析专家</option>
+                        <option value="translator">🌐 翻译专家</option>
+                        <option value="filesystem">📁 文件专家</option>
+                        <option value="browser">🌐 浏览器专家</option>
+                        <option value="execute_command">💻 终端专家</option>
+                        <option value="autonomous_task">🔬 自动研究专家</option>
+                        <option value="self_healing">🛡️ 自愈专家 (Reflexion)</option>
+                    </select>
+                </div>
+                <div class="model-badge" id="current-model">Qwen-Plus</div>
+            </header>
+
+            <div class="chat-viewport" id="chat-messages">
+                <!-- Welcome Message -->
+                <div class="message system">
+                    <div class="message-content">
+                        欢迎来到 Sand Agent。我是您的神经总线，准备好为您编排任务了吗？
+                    </div>
+                </div>
+            </div>
+
+            <footer class="input-area glass">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="输入指令或任务..." rows="1"></textarea>
+                    <button id="send-btn" class="send-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-hint">按 Enter 发送，Shift+Enter 换行</div>
+            </footer>
+        </main>
+
+        <!-- Right Panel: Health & Security -->
+        <aside class="monitor-panel glass">
+            <section class="monitor-section">
+                <h3><span class="icon">📈</span> 系统健康</h3>
+                <div class="health-grid">
+                    <div class="health-card">
+                        <span class="label">算力负载</span>
+                        <div class="value" id="cpu-load">12%</div>
+                        <div class="progress-bar">
+                            <div class="fill" style="width: 12%"></div>
+                        </div>
+                    </div>
+                    <div class="health-card">
+                        <span class="label">上下文窗口</span>
+                        <div class="value" id="ctx-usage">1.2k / 128k</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="monitor-section">
+                <h3><span class="icon">🛡️</span> 安全审计 (Guard Agent)</h3>
+                <div class="log-container" id="security-logs">
+                    <div class="log-entry info">系统初始化完成，InputGuard 已挂载</div>
+                    <div class="log-entry info">OutputRedact 机制已就绪</div>
+                </div>
+            </section>
+
+            <section class="monitor-section">
+                <h3><span class="icon">♻️</span> 自愈日志 (Reflexion)</h3>
+                <div class="log-container" id="reflexion-logs">
+                    <div class="log-entry muted">无活跃反思闭环</div>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- Modals or Popups -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
